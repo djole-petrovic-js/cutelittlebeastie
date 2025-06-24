@@ -71,7 +71,7 @@ export default function ShareContent({ youtubeId }: ShareContentProps) {
           </Button>
         </DialogTrigger>
 
-        <DialogContent className="w-1/2 bg-black">
+        <DialogContent className="w-11/12 bg-black lg:w-1/2">
           <DialogHeader>
             <DialogTitle>Share</DialogTitle>
 

@@ -6,9 +6,10 @@ import Image from "next/image"
 /**
  * Components.
  */
-import Heading1 from "@/lib/components/typography/Heading1"
 import Paragraph from "@/lib/components/typography/Paragraph"
 import { Button } from "@/lib/components/shadcn/ui/button"
+import Heading2 from "@/lib/components/typography/Heading2"
+import Heading3 from "@/lib/components/typography/Heading3"
 /**
  * Props.
  */
@@ -26,13 +27,19 @@ type HomeBeastiesListingProps = {
 export default function HomeBeastiesListing({ beasties }: HomeBeastiesListingProps) {
   return (
     <>
-      <div className="bg-theme-gradient-blue-darker p-5">
-        <Heading1>Beasties you will love!</Heading1>
+      <div className="bg-theme-gradient-blue-darker p-5 text-center">
+        <Heading2>Beasties you will love!</Heading2>
       </div>
 
       {beasties.map((beastie, index) => {
-        const orderFirst = index % 2 === 0 ? "order-1" : "order-2"
-        const orderSecond = index % 2 === 0 ? "order-2" : "order-1"
+        /**
+         * Displaying images and descriptions in zig-zag order.
+         *
+         * Skip the mobile devices, since each beastie has it's own row.
+         * Looks weird when changing the order.
+         */
+        const orderFirst = index % 2 === 0 ? "sm:order-1" : "sm:order-2"
+        const orderSecond = index % 2 === 0 ? "sm:order-2" : "sm:order-1"
 
         const gradientFrom =
           index % 2 === 0 ? "from-theme-gradient-blue-lighter" : "from-theme-gradient-blue-darker"
@@ -46,7 +53,9 @@ export default function HomeBeastiesListing({ beasties }: HomeBeastiesListingPro
             key={beastie.slug}
             className={`flex flex-col gap-5 bg-gradient-to-r sm:flex-row ${gradientFrom} ${gradientVia} ${gradientTo} p-5`}
           >
-            <div className={`w-full sm:w-1/2 ${orderFirst} flex items-center overflow-hidden`}>
+            <div
+              className={`${orderFirst} order-1 flex w-full items-center overflow-hidden sm:w-1/2`}
+            >
               <Link href={`/beastie/${beastie.slug}`}>
                 <Image
                   className="rounded-lg transition-transform duration-300 ease-in-out hover:scale-105"
@@ -63,9 +72,9 @@ export default function HomeBeastiesListing({ beasties }: HomeBeastiesListingPro
             </div>
 
             <div
-              className={`flex w-full flex-col items-center justify-center space-y-5 sm:w-1/2 ${orderSecond}`}
+              className={`${orderSecond} order-2 flex w-full flex-col items-center justify-center space-y-5 sm:w-1/2`}
             >
-              <Heading1>{beastie.fullName}</Heading1>
+              <Heading3>{beastie.fullName}</Heading3>
 
               <Paragraph>{beastie.description}</Paragraph>
 

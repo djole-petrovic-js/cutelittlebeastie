@@ -34,6 +34,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Cute little beastie",
+            url: "https://www.cutelittlebeastie.com",
+            sameAs: ["https://www.youtube.com/@cute_little_beastie"],
+          })}
+        </script>
+      </head>
+
       <body className={`${roboto.variable} text-theme-text-primary antialiased`}>
         <Navigation />
 
