@@ -32,3 +32,10 @@ export const DB_PORT: number = parseInt(process.env.DB_PORT || "3306")
 /*************************
  * END Database variables.
  ************************/
+/*************************
+ * BEGIN Google variables.
+ ************************/
+export const GOOGLE_ANALYTICS: string = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || ""
+/***********************
+ * END Google variables.
+ **********************/

@@ -102,7 +102,6 @@ export default async function Home() {
               src={smallerImageMetadata.imageFullUrl}
               alt="Beastie background"
               fill
-              priority={true}
               placeholder="blur"
               blurDataURL={smallerImageMetadata.blurDataURL}
               sizes="
