@@ -120,3 +120,36 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Custom Stuff */
+/* ------------ */
+/* https://dev.to/mmvergara/why-are-buttons-losing-the-pointer-cursor-the-shadcn-and-tailwind-debate-2j93 */
+/* For some reason, buttons do not have the cursor pointer anymore... */
+@layer base {
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+body {
+  font-family: var(--font-roboto), sans-serif;
+}
+
+@theme inline {
+  --color-theme-text-primary: var(--theme-text-primary);
+  --color-theme-gradient-blue-darker: var(--theme-gradient-darker);
+  --color-theme-gradient-blue-lighter: var(--theme-gradient-lighter);
+}
+
+:root {
+  --theme-text-primary: #fef9c2;
+  --theme-gradient-darker: #0c1622;
+  --theme-gradient-lighter: #122234;
+}
+
+.dark {
+  --theme-text-primary: #fef9c2;
+  --theme-gradient-darker: #0c1622;
+  --theme-gradient-lighter: #122234;
+}
