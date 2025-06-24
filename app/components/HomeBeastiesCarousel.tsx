@@ -13,7 +13,18 @@ import { Carousel, CarouselContent, CarouselItem } from "@/lib/components/shadcn
  * Props
  */
 type HomeCarouselProps = {
-  images: { src: string; fullName: string; slug: string }[]
+  images: {
+    fullName: string
+    slug: string
+    imageMetadata: {
+      imageFullUrl: string
+      dimensions: {
+        width: number
+        height: number
+      }
+      blurDataURL: string
+    }
+  }[]
 }
 /**
  * Simple carousel for the Home Page.
@@ -32,11 +43,13 @@ export default function HomeBeastiesCarousel({ images }: HomeCarouselProps) {
           <CarouselItem key={index}>
             <Link href={`/beastie/${image.slug}`}>
               <Image
-                src={image.src}
+                src={image.imageMetadata.imageFullUrl}
                 alt={`${image.fullName} image ${index + 1}`}
-                width={1920}
-                height={1080}
+                width={image.imageMetadata.dimensions.width}
+                height={image.imageMetadata.dimensions.height}
                 priority={true}
+                placeholder="blur"
+                blurDataURL={image.imageMetadata.blurDataURL}
                 sizes="
                 (min-width: 768px) 66vw,
                 100vw

@@ -6,8 +6,8 @@ import Image from "next/image"
 /**
  * Components.
  */
+import Paragraph from "@/lib/components/typography/Paragraph"
 import MobileNavigation from "@/lib/components/view/MobileNavigation"
-import Heading1 from "@/lib/components/typography/Heading1"
 
 import {
   NavigationMenu,
@@ -35,7 +35,7 @@ export default function Navigation() {
             sizes="75px"
           />
 
-          <Heading1>Cute little beastie</Heading1>
+          <Paragraph>Cute little beastie</Paragraph>
         </Link>
 
         <NavigationMenu className="hidden w-full md:block">

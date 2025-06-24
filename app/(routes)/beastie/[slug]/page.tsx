@@ -2,12 +2,14 @@
  * Next.js Core.
  */
 import Image from "next/image"
+import Link from "next/link"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { YoutubeIcon } from "lucide-react"
 /**
  * Environment
  */
-import { RUNTIME_ENV } from "@/lib/constants/environment"
+import { RUNTIME_ENV, SITE_BASE_URL } from "@/lib/constants/environment"
 /**
  * Database.
  */
@@ -18,13 +20,15 @@ import { and, eq } from "drizzle-orm"
  * Components.
  */
 import BeastiesImageGallery from "@/app/(routes)/beastie/[slug]/components/BeastiesImageGallery"
+import RecommendedBeasties from "@/app/(routes)/beastie/[slug]/components/RecommendedBeasties"
 import ShareContent from "@/lib/components/view/ShareContent"
 import Heading1 from "@/lib/components/typography/Heading1"
-import RecommendedBeasties from "./components/RecommendedBeasties"
 import Paragraph from "@/lib/components/typography/Paragraph"
 import { Button } from "@/lib/components/shadcn/ui/button"
-import { YoutubeIcon } from "lucide-react"
-import Link from "next/link"
+/**
+ * Utils.
+ */
+import getImageMetadata from "@/lib/utils/images/getImageMetadata"
 /**
  * Page metadata.
  */
@@ -58,6 +62,9 @@ export async function generateMetadata({
     title: `${beastie.fullName} | Cute little beastie`,
     description: beastie.description.slice(0, 150) + "...",
     keywords: `cute little beastie, ${beastie.fullName}, beastie ${beastie.shortName}, digital cartoons, find favorite beastie`,
+    alternates: {
+      canonical: `${SITE_BASE_URL}/beastie/${slug}`,
+    },
   }
 }
 /**
@@ -122,6 +129,8 @@ export default async function Beastie({ params }: BeastiePageProps) {
 
   const primaryImage = beastie.find((beastie) => beastie.primaryImage === 1)
 
+  const primaryImageMetadata = await getImageMetadata(primaryImage!.imageUrl)
+
   return (
     <main className="from-theme-gradient-blue-lighter via-theme-gradient-blue-darker to-theme-gradient-blue-lighter bg-gradient-to-r">
       <div className="flex w-full flex-col gap-5 p-5 lg:flex-row">
@@ -129,8 +138,7 @@ export default async function Beastie({ params }: BeastiePageProps) {
           {/* Just in order not to spam the Youtube... */}
           {RUNTIME_ENV === "LIVE" ? (
             <iframe
-              className="rounded-xl"
-              style={{ aspectRatio: "16/9" }}
+              className="aspect-video rounded-xl"
               width="100%"
               src={`https://www.youtube.com/embed/${beastieData.youtubeId}`}
               title="YouTube video player"
@@ -146,11 +154,13 @@ export default async function Beastie({ params }: BeastiePageProps) {
         <div className="relative flex w-full items-center justify-center lg:w-1/3">
           <div className="absolute inset-0 overflow-hidden rounded-xl">
             <Image
-              src={primaryImage?.imageUrl || "/placeholder.png"}
+              className="object-cover object-center opacity-25"
+              src={primaryImage!.imageUrl}
               alt="Beastie background"
               fill
-              style={{ objectFit: "cover", objectPosition: "center", opacity: 0.25 }}
               priority={true}
+              placeholder="blur"
+              blurDataURL={primaryImageMetadata.blurDataURL}
               sizes="
                 (min-width: 1024px) 33vw,
                 100vw

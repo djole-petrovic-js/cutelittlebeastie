@@ -49,7 +49,7 @@ export default async function Footer() {
           <div className="text-center md:text-left">
             <h5 className="mb-3 font-bold">Latest Beasties</h5>
 
-            <ul className="space-y-2 text-purple-100">
+            <ul className="space-y-2">
               {beasties.map((beastie) => (
                 <li key={beastie.slug}>
                   <Link

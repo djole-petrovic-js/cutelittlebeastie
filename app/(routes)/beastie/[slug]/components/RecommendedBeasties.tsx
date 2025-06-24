@@ -88,10 +88,12 @@ export default async function RecommendedBeasties({ beastieId }: RecommendedBeas
   })
 
   return (
-    <div className="bg-theme-gradient-blue-darker space-y-5 p-5 text-center">
-      <Heading2>You will also love these!</Heading2>
+    <>
+      <div className="bg-theme-gradient-blue-darker space-y-5 p-5 text-center">
+        <Heading2>You will also love these!</Heading2>
+      </div>
 
-      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 px-4 py-8 text-center sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {beasties.map((beastie) => (
           <Link
             key={beastie.slug}
@@ -124,6 +126,6 @@ export default async function RecommendedBeasties({ beastieId }: RecommendedBeas
           </Link>
         ))}
       </div>
-    </div>
+    </>
   )
 }
