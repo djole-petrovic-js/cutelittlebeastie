@@ -8,6 +8,7 @@ import { Roboto } from "next/font/google"
  */
 import Navigation from "@/lib/components/view/Navigation"
 import Footer from "@/lib/components/view/Footer"
+import GoogleAnalytics from "@/lib/components/GoogleAnalytics"
 /**
  * Global styles.
  */
@@ -52,6 +53,8 @@ export default function RootLayout({
         {children}
 
         <Footer />
+
+        <GoogleAnalytics />
       </body>
     </html>
   )
