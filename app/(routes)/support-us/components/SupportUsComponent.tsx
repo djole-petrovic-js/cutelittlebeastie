@@ -43,7 +43,7 @@ export default function SupportUsComponent() {
    * - USDT from cex.io.
    */
   const bitcoinWallet = "bc1qak3w4wrt239vc2v9tkw3jpupgjly7kcy5uc7tj"
-  const usdtWallet = "0x56ec180142002cbba1c6b14ff26c0e5b1ecc9ae4"
+  const usdtWallet = "TXDpUKtQAqpz1sdZWKsqeMuMVuozVjdDYS"
 
   const copyToClipboard = async (text: string, item: string) => {
     try {
@@ -165,7 +165,7 @@ export default function SupportUsComponent() {
                     className="text-xs"
                   />
 
-                  <Button size="sm" onClick={() => copyToClipboard(siteUrl, "Website URL")}>
+                  <Button onClick={() => copyToClipboard(siteUrl, "Website URL")}>
                     {copiedItem === "Website URL" ? (
                       <Check className="h-4 w-4" />
                     ) : (
@@ -225,7 +225,7 @@ export default function SupportUsComponent() {
                     className="text-xs"
                   />
 
-                  <Button size="sm" onClick={() => copyToClipboard(youtubeUrl, "YouTube URL")}>
+                  <Button onClick={() => copyToClipboard(youtubeUrl, "YouTube URL")}>
                     {copiedItem === "YouTube URL" ? (
                       <Check className="h-4 w-4" />
                     ) : (
@@ -299,10 +299,7 @@ export default function SupportUsComponent() {
                       onClick={() => copyToClipboard(bitcoinWallet, "Bitcoin wallet")}
                     />
 
-                    <Button
-                      size="sm"
-                      onClick={() => copyToClipboard(bitcoinWallet, "Bitcoin wallet")}
-                    >
+                    <Button onClick={() => copyToClipboard(bitcoinWallet, "Bitcoin wallet")}>
                       {copiedItem === "Bitcoin wallet" ? (
                         <Check className="h-4 w-4" />
                       ) : (
@@ -341,7 +338,7 @@ export default function SupportUsComponent() {
               <CardContent className="space-y-4">
                 <div>
                   <Label htmlFor="usdt-wallet" className="text-sm font-medium">
-                    USDT Wallet Address (ERC-20)
+                    USDT Wallet Address (TRC20)
                   </Label>
 
                   <div className="mt-2 flex gap-2">
@@ -353,7 +350,7 @@ export default function SupportUsComponent() {
                       onClick={() => copyToClipboard(usdtWallet, "USDT wallet")}
                     />
 
-                    <Button size="sm" onClick={() => copyToClipboard(usdtWallet, "USDT wallet")}>
+                    <Button onClick={() => copyToClipboard(usdtWallet, "USDT wallet")}>
                       {copiedItem === "USDT wallet" ? (
                         <Check className="h-4 w-4" />
                       ) : (
@@ -364,8 +361,7 @@ export default function SupportUsComponent() {
                 </div>
 
                 <Paragraph>
-                  This is an Ethereum (ERC-20) address. Make sure to send USDT on the Ethereum
-                  network.
+                  This is an TRC20 address. Make sure to send USDT on the TRON (TRC20) network.
                 </Paragraph>
               </CardContent>
             </Card>
