@@ -4,6 +4,10 @@
 import type { Metadata } from "next"
 import { Roboto } from "next/font/google"
 /**
+ * Environment.
+ */
+import { GOOGLE_SITE_VERIFICATION } from "@/lib/constants/environment"
+/**
  * Components.
  */
 import Navigation from "@/lib/components/view/Navigation"
@@ -20,6 +24,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Djordje Petrovic" }, { name: "Milos Dodic" }],
   applicationName: "Cute little beastie",
   generator: "Next.js",
+  other: {
+    "google-site-verification": GOOGLE_SITE_VERIFICATION,
+  },
 }
 
 const roboto = Roboto({

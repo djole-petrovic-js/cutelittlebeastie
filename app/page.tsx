@@ -86,7 +86,7 @@ export default async function Home() {
             )}
           />
 
-          <div className="absolute top-0 left-0 flex w-full flex-col justify-between space-y-5 bg-black/30 p-5 text-center md:top-6 md:left-6 md:w-1/2 md:w-11/12 md:rounded-sm">
+          <div className="absolute top-0 left-0 mt-5 flex w-full flex-col justify-between space-y-5 bg-black/30 p-5 text-center md:w-full md:rounded-sm">
             <Heading1>Welcome to Cute Little Beastie!</Heading1>
 
             <Heading2>

@@ -35,6 +35,13 @@ export const DB_PORT: number = parseInt(process.env.DB_PORT || "3306")
 /*************************
  * BEGIN Google variables.
  ************************/
+/**
+ * Google search console verification.
+ */
+export const GOOGLE_SITE_VERIFICATION: string = process.env.GOOGLE_SITE_VERIFICATION || ""
+/**
+ * Google Analytics tracking ID.
+ */
 export const GOOGLE_ANALYTICS: string = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || ""
 /***********************
  * END Google variables.
