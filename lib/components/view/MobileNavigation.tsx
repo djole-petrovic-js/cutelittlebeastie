@@ -92,6 +92,14 @@ export default function MobileNavigation() {
             >
               Explore Beasties
             </Link>
+
+            <Link
+              onClick={() => setShowMenu(false)}
+              href="/support-us"
+              className="mb-2 flex items-center gap-2 text-xl font-medium"
+            >
+              Support Us
+            </Link>
           </div>
         </nav>
       </div>

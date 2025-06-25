@@ -6,6 +6,10 @@ export const SITE_BASE_URL: string = process.env.NEXT_PUBLIC_SITE_BASE_URL || ""
  * Set Runtime environment.
  */
 export const RUNTIME_ENV: string = SITE_BASE_URL.includes("localhost") ? "DEV" : "LIVE"
+/**
+ * Contact us email address.
+ */
+export const CONTACT_US_EMAIL: string = "cutelittlebeaste-inbox.v49rd@passmail.net"
 /***************************
  * BEGIN Database variables.
  **************************/

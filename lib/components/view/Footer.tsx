@@ -10,11 +10,15 @@ import { db } from "@/lib/database/db"
 import { Beasties } from "@/lib/database/schema"
 import { desc } from "drizzle-orm"
 /**
+ * Components.
+ */
+import Heading3 from "@/lib/components/typography/Heading3"
+import Paragraph from "@/lib/components/typography/Paragraph"
+import { Separator } from "@/lib/components/shadcn/ui/separator"
+/**
  * Images.
  */
 import LogoImage from "@/public/images/logo.png"
-import Heading3 from "@/lib/components/typography/Heading3"
-import Paragraph from "../typography/Paragraph"
 /**
  * Footer component.
  */
@@ -31,7 +35,7 @@ export default async function Footer() {
   return (
     <footer className="bg-theme-gradient-blue-darker py-12">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           <div className="text-center md:text-left">
             <div className="mb-4 flex items-center justify-center space-x-2 md:justify-start">
               <Image
@@ -62,9 +66,23 @@ export default async function Footer() {
               ))}
             </ul>
           </div>
+
+          <div className="text-center md:text-left">
+            <h5 className="mb-3 font-bold">Company</h5>
+
+            <ul className="space-y-2">
+              <li>
+                <Link href="/support-us" className="transition-colors hover:text-white">
+                  Support Us
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="border-theme-gradient-blue-lighter mt-8 border-t pt-8 text-center">
+        <Separator className="my-8" />
+
+        <div className="mt-8 pt-8 text-center">
           <Paragraph>© 2025 Cute little beastie. All rights reserved.</Paragraph>
         </div>
       </div>
