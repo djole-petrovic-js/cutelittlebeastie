@@ -51,7 +51,7 @@ export default async function Footer() {
           </div>
 
           <div className="text-center md:text-left">
-            <h5 className="mb-3 font-bold">Latest Beasties</h5>
+            <h4 className="mb-3 font-bold">Latest Beasties</h4>
 
             <ul className="space-y-2">
               {beasties.map((beastie) => (
@@ -68,7 +68,7 @@ export default async function Footer() {
           </div>
 
           <div className="text-center md:text-left">
-            <h5 className="mb-3 font-bold">Company</h5>
+            <h4 className="mb-3 font-bold">Company</h4>
 
             <ul className="space-y-2">
               <li>
