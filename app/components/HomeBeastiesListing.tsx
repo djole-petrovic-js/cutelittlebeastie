@@ -79,7 +79,7 @@ export default function HomeBeastiesListing({ beasties }: HomeBeastiesListingPro
               <Paragraph>{beastie.description}</Paragraph>
 
               <div className="flex w-full justify-center">
-                <Button className="w-1/3 cursor-pointer">
+                <Button asChild className="w-1/3 cursor-pointer">
                   <Link href={`/beastie/${beastie.slug}`}>Find out more!</Link>
                 </Button>
               </div>
