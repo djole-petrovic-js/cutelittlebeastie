@@ -141,7 +141,7 @@ export default function SupportUsComponent() {
 
                 <div>
                   <CardTitle>
-                    <Heading3>Share Our Site</Heading3>
+                    <Heading2>Share Our Site</Heading2>
                   </CardTitle>
 
                   <CardDescription>
@@ -152,20 +152,26 @@ export default function SupportUsComponent() {
             </CardHeader>
 
             <CardContent className="space-y-4">
-              <Paragraph>
+              <Label htmlFor="site-url" className="text-sm font-medium">
                 Help us grow by sharing our website with your friends and social networks.
-              </Paragraph>
+              </Label>
 
               <div className="space-y-2">
                 <div className="flex gap-2">
                   <Input
+                    id="site-url"
                     onClick={() => copyToClipboard(siteUrl, "Website URL")}
                     value={siteUrl}
                     readOnly
                     className="text-xs"
                   />
 
-                  <Button onClick={() => copyToClipboard(siteUrl, "Website URL")}>
+                  <Button
+                    aria-label={
+                      copiedItem === "Website URL" ? "Copied Website URL" : "Copy Website URL"
+                    }
+                    onClick={() => copyToClipboard(siteUrl, "Website URL")}
+                  >
                     {copiedItem === "Website URL" ? (
                       <Check className="h-4 w-4" />
                     ) : (
@@ -201,7 +207,7 @@ export default function SupportUsComponent() {
 
                 <div>
                   <CardTitle className="text-lg">
-                    <Heading3>YouTube Channel</Heading3>
+                    <Heading2>YouTube Channel</Heading2>
                   </CardTitle>
 
                   <CardDescription>
@@ -212,20 +218,26 @@ export default function SupportUsComponent() {
             </CardHeader>
 
             <CardContent className="space-y-4">
-              <Paragraph>
+              <Label htmlFor="youtube-url" className="text-sm font-medium">
                 Subscribe to our YouTube channel and share our videos with others. See you there!
-              </Paragraph>
+              </Label>
 
               <div className="space-y-2">
                 <div className="flex gap-2">
                   <Input
+                    id="youtube-url"
                     onClick={() => copyToClipboard(youtubeUrl, "YouTube URL")}
                     value={youtubeUrl}
                     readOnly
                     className="text-xs"
                   />
 
-                  <Button onClick={() => copyToClipboard(youtubeUrl, "YouTube URL")}>
+                  <Button
+                    aria-label={
+                      copiedItem === "YouTube URL" ? "Copied YouTube URL" : "Copy YouTube URL"
+                    }
+                    onClick={() => copyToClipboard(youtubeUrl, "YouTube URL")}
+                  >
                     {copiedItem === "YouTube URL" ? (
                       <Check className="h-4 w-4" />
                     ) : (
@@ -299,7 +311,14 @@ export default function SupportUsComponent() {
                       onClick={() => copyToClipboard(bitcoinWallet, "Bitcoin wallet")}
                     />
 
-                    <Button onClick={() => copyToClipboard(bitcoinWallet, "Bitcoin wallet")}>
+                    <Button
+                      aria-label={
+                        copiedItem === "Bitcoin wallet"
+                          ? "Copied Bitcoin wallet"
+                          : "Copy Bitcoin wallet"
+                      }
+                      onClick={() => copyToClipboard(bitcoinWallet, "Bitcoin wallet")}
+                    >
                       {copiedItem === "Bitcoin wallet" ? (
                         <Check className="h-4 w-4" />
                       ) : (
@@ -350,7 +369,12 @@ export default function SupportUsComponent() {
                       onClick={() => copyToClipboard(usdtWallet, "USDT wallet")}
                     />
 
-                    <Button onClick={() => copyToClipboard(usdtWallet, "USDT wallet")}>
+                    <Button
+                      aria-label={
+                        copiedItem === "USDT wallet" ? "Copied USDT wallet" : "Copy USDT wallet"
+                      }
+                      onClick={() => copyToClipboard(usdtWallet, "USDT wallet")}
+                    >
                       {copiedItem === "USDT wallet" ? (
                         <Check className="h-4 w-4" />
                       ) : (
