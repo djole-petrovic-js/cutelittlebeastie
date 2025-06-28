@@ -2,12 +2,69 @@
 /**
  * Next.js Core.
  */
-import { GoogleAnalytics as GoogleAnalyticsNextJs } from "@next/third-parties/google"
+
+// Extend the Window interface to include Cookiebot
+declare global {
+  interface Window {
+    Cookiebot: {
+      consent: {
+        statistics: boolean
+      }
+      consents: {
+        given: {
+          statistics: boolean
+        }
+      }
+      regulations: {
+        gdprApplies: boolean
+        ccpaApplies: boolean
+        lgpdApplies: boolean
+      }
+      addEventListener: (event: string, callback: () => void) => void
+      removeEventListener: (event: string, callback: () => void) => void
+    }
+  }
+}
 /**
  * Constants.
  */
 import Script from "next/script"
 import { useCallback, useEffect, useState } from "react"
+
+function CustomGoogleAnalyticsComponent({ gaId }: { gaId: string }) {
+  return (
+    <>
+      <script
+        data-cookieconsent="ignore"
+        dangerouslySetInnerHTML={{
+          __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag("consent", "default", {
+                ad_personalization: "denied",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                analytics_storage: "denied",
+                functionality_storage: "denied",
+                personalization_storage: "denied",
+                security_storage: "granted",
+                wait_for_update: 500
+              });
+              gtag("set", "ads_data_redaction", true);
+              gtag("set", "url_passthrough", false);
+            `,
+        }}
+      />
+
+      <Script
+        id="GoogleAnalytics"
+        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+        strategy="afterInteractive"
+      />
+    </>
+  )
+}
+
 /**
  * Props.
  */
@@ -69,7 +126,8 @@ export default function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
         onLoad={() => setIsCookiebotLoaded(true)}
       />
 
-      {consentGiven && <GoogleAnalyticsNextJs gaId={gaId} />}
+      {/* {consentGiven && <GoogleAnalyticsNextJs gaId={gaId} />} */}
+      {consentGiven && <CustomGoogleAnalyticsComponent gaId={gaId} />}
     </>
   )
 }
