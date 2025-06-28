@@ -95,6 +95,14 @@ export default function MobileNavigation() {
 
             <Link
               onClick={() => setShowMenu(false)}
+              href="/services"
+              className="mb-2 flex items-center gap-2 text-xl font-medium"
+            >
+              Services
+            </Link>
+
+            <Link
+              onClick={() => setShowMenu(false)}
               href="/support-us"
               className="mb-2 flex items-center gap-2 text-xl font-medium"
             >

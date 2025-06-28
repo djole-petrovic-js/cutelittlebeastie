@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <main className="bg-theme-gradient-blue-darker">
-      <div className="container mx-auto space-y-5 px-4 py-4">
+      <div className="container mx-auto space-y-5 px-4 pt-4">
         {/* Hero Section */}
         <section className="px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl space-y-5 text-center">
