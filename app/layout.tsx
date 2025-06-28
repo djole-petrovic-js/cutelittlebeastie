@@ -2,6 +2,7 @@
  * Next.js Core.
  */
 import type { Metadata } from "next"
+import Script from "next/script"
 import { Roboto } from "next/font/google"
 /**
  * Environment.
@@ -52,6 +53,14 @@ export default function RootLayout({
             sameAs: ["https://www.youtube.com/@cute_little_beastie"],
           })}
         </script>
+
+        <Script
+          id="Cookiebot"
+          src="https://consent.cookiebot.com/uc.js"
+          data-cbid="be17d934-919a-4d85-aa3f-400982d570ce"
+          data-blockingmode="auto"
+          strategy="afterInteractive"
+        />
       </head>
 
       <body className={`${roboto.variable} text-theme-text-primary antialiased`}>

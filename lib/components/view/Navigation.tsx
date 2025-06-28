@@ -11,9 +11,11 @@ import MobileNavigation from "@/lib/components/view/MobileNavigation"
 
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
 } from "@/lib/components/shadcn/ui/navigation-menu"
 /**
  * Images.
@@ -60,6 +62,46 @@ export default function Navigation() {
                   Support Us
                 </Link>
               </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Documents</NavigationMenuTrigger>
+
+              <NavigationMenuContent className="bg-theme-gradient-blue-darker text-theme-text-primary">
+                <ul className="bg-theme-gradient-blue-darker grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                  <li>
+                    <NavigationMenuLink asChild>
+                      <Link
+                        className="hover:bg-theme-gradient-blue-lighter focus:bg-theme-gradient-blue-lighter focus:text-theme-text-primary hover:text-theme-text-primary hover:border-theme-text-primary border-theme-gradient-blue-darker block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none"
+                        href="/privacy-policy"
+                      >
+                        <div className="text-sm leading-none font-medium">Privacy Policy</div>
+
+                        <p className="line-clamp-2 text-sm leading-snug">
+                          The privacy policy is a statement that explains how we collect, use,
+                          store, and protect users&#39; personal information.
+                        </p>
+                      </Link>
+                    </NavigationMenuLink>
+                  </li>
+
+                  {/* <li>
+                    <NavigationMenuLink asChild>
+                      <Link
+                        className="hover:bg-theme-gradient-blue-lighter focus:bg-theme-gradient-blue-lighter focus:text-theme-text-primary hover:text-theme-text-primary hover:border-theme-text-primary border-theme-gradient-blue-darker block space-y-1 rounded-md p-3 leading-none no-underline transition-colors outline-none select-none"
+                        href="/terms-and-conditions"
+                      >
+                        <div className="text-sm leading-none font-medium">Terms and Conditions</div>
+
+                        <p className="line-clamp-2 text-sm leading-snug">
+                          The terms and conditions is a legal agreement that outlines the rules and
+                          guidelines for using our website or service.
+                        </p>
+                      </Link>
+                    </NavigationMenuLink>
+                  </li> */}
+                </ul>
+              </NavigationMenuContent>
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
