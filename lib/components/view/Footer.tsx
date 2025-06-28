@@ -76,6 +76,11 @@ export default async function Footer() {
                   Support Us
                 </Link>
               </li>
+              <li>
+                <Link href="/privacy-policy" className="transition-colors hover:text-white">
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
