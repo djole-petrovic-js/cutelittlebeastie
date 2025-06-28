@@ -411,7 +411,7 @@ export default function SupportUsComponent() {
             onClick={() => copyToClipboard(CONTACT_US_EMAIL, "Contact Email")}
             className="border-muted-foreground/20 w-full cursor-pointer rounded-lg border-2 border-dashed p-5 transition-colors select-none hover:bg-white/10 lg:w-1/2"
           >
-            <code className="">
+            <code>
               {CONTACT_US_EMAIL}
 
               {copiedItem === "Contact Email" && <span className="ml-2 text-green-600">✓</span>}

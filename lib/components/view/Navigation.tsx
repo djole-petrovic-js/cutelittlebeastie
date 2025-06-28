@@ -57,6 +57,17 @@ export default function Navigation() {
               <NavigationMenuLink asChild>
                 <Link
                   className="hover:bg-theme-gradient-blue-lighter focus:bg-theme-gradient-blue-lighter focus:text-theme-text-primary hover:text-theme-text-primary hover:border-theme-text-primary border-theme-gradient-blue-darker block rounded-md border px-3 py-2 text-sm font-medium transition-colors outline-none select-none hover:border"
+                  href="/services"
+                >
+                  Services
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+
+            <NavigationMenuItem>
+              <NavigationMenuLink asChild>
+                <Link
+                  className="hover:bg-theme-gradient-blue-lighter focus:bg-theme-gradient-blue-lighter focus:text-theme-text-primary hover:text-theme-text-primary hover:border-theme-text-primary border-theme-gradient-blue-darker block rounded-md border px-3 py-2 text-sm font-medium transition-colors outline-none select-none hover:border"
                   href="/support-us"
                 >
                   Support Us

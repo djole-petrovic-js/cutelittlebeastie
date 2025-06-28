@@ -169,7 +169,7 @@ export default async function Beastie({ params }: BeastiePageProps) {
           </div>
 
           <div className="relative flex h-full flex-col justify-between space-y-10 p-6">
-            <Heading1 className="">Meet {beastieData.fullName}!</Heading1>
+            <Heading1>Meet {beastieData.fullName}!</Heading1>
 
             <Paragraph className="mb-4 text-white/90 drop-shadow">
               {beastieData.description}
