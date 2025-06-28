@@ -4,6 +4,7 @@
  */
 import Script from "next/script"
 import { GoogleAnalytics as GoogleAnalyticsNextJs } from "@next/third-parties/google"
+import { useCallback, useEffect, useState } from "react"
 /**
  * Props.
  */
@@ -14,6 +15,47 @@ type GoogleAnalyticsProps = {
  * Initialize Google Analytics, if the Google Analytics ID is set.
  */
 export default function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
+  const [isCookiebotLoaded, setIsCookiebotLoaded] = useState(false)
+  const [consentGiven, setConsentGiven] = useState(false)
+
+  const onCookiebotConsentReady = useCallback(() => {
+    const gdprApplies = window.Cookiebot.regulations.gdprApplies
+    const ccpaApplies = window.Cookiebot.regulations.ccpaApplies
+    const lgpdApplies = window.Cookiebot.regulations.lgpdApplies
+
+    if (!gdprApplies && !ccpaApplies && !lgpdApplies) {
+      return setConsentGiven(true)
+    }
+
+    if (window.Cookiebot.consent.statistics) {
+      return setConsentGiven(true)
+    }
+
+    const onCookiebotOnAccept = () => {
+      window.Cookiebot.removeEventListener("CookiebotOnAccept", onCookiebotOnAccept)
+
+      if (window.Cookiebot.consents.given.statistics) {
+        setConsentGiven(true)
+      }
+    }
+
+    window.addEventListener("CookiebotOnAccept", onCookiebotOnAccept)
+  }, [])
+
+  useEffect(() => {
+    if (!isCookiebotLoaded || !window.Cookiebot || consentGiven) {
+      return
+    }
+
+    window.addEventListener("CookiebotOnConsentReady", onCookiebotConsentReady)
+
+    return () => {
+      if (window.Cookiebot) {
+        window.removeEventListener("CookiebotOnConsentReady", onCookiebotConsentReady)
+      }
+    }
+  }, [isCookiebotLoaded, onCookiebotConsentReady, consentGiven])
+
   return (
     <>
       <Script
@@ -21,9 +63,12 @@ export default function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
         src="https://consent.cookiebot.com/uc.js"
         data-cbid="be17d934-919a-4d85-aa3f-400982d570ce"
         strategy="afterInteractive"
+        onLoad={() => {
+          setIsCookiebotLoaded(true)
+        }}
       />
 
-      <GoogleAnalyticsNextJs gaId={gaId} />
+      {consentGiven && <GoogleAnalyticsNextJs gaId={gaId} />}
     </>
   )
 }
