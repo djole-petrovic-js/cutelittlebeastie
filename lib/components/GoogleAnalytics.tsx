@@ -52,6 +52,8 @@ function CustomGoogleAnalyticsComponent({ gaId }: { gaId: string }) {
               });
               gtag("set", "ads_data_redaction", true);
               gtag("set", "url_passthrough", false);
+              gtag('js', new Date());
+              gtag('config', '${gaId}' );
             `,
         }}
       />
