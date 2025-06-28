@@ -40,7 +40,7 @@ export default function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
      * Wait for the user to accept cookies.
      */
     const onCookiebotOnAccept = () => {
-      window.Cookiebot.removeEventListener("CookiebotOnAccept", onCookiebotOnAccept)
+      window.removeEventListener("CookiebotOnAccept", onCookiebotOnAccept)
 
       if (window.Cookiebot.consents.given.statistics) {
         setConsentGiven(true)
