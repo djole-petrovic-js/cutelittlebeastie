@@ -72,10 +72,17 @@ export default async function Footer() {
 
             <ul className="space-y-2">
               <li>
+                <Link href="/services" className="transition-colors hover:text-white">
+                  Services
+                </Link>
+              </li>
+
+              <li>
                 <Link href="/support-us" className="transition-colors hover:text-white">
                   Support Us
                 </Link>
               </li>
+
               <li>
                 <Link href="/privacy-policy" className="transition-colors hover:text-white">
                   Privacy Policy
