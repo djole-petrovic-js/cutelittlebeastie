@@ -131,8 +131,7 @@ export default function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
         onLoad={() => setIsCookiebotLoaded(true)}
       />
 
-      {consentGiven && <GoogleAnalyticsNextJs gaId={gaId} />}
-      {/* {consentGiven && <CustomGoogleAnalyticsComponent gaId={gaId} />} */}
+      <GoogleAnalyticsNextJs gaId={gaId} />
     </>
   )
 }
