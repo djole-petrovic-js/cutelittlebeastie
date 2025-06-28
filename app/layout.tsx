@@ -7,7 +7,7 @@ import { Roboto } from "next/font/google"
 /**
  * Environment.
  */
-import { GOOGLE_SITE_VERIFICATION } from "@/lib/constants/environment"
+import { GOOGLE_SITE_VERIFICATION, GOOGLE_ANALYTICS } from "@/lib/constants/environment"
 /**
  * Components.
  */
@@ -70,7 +70,7 @@ export default function RootLayout({
 
         <Footer />
 
-        <GoogleAnalytics />
+        {GOOGLE_ANALYTICS && <GoogleAnalytics gaId={GOOGLE_ANALYTICS} />}
       </body>
     </html>
   )
