@@ -33,7 +33,7 @@ export default function PrivacyPolicy() {
       <div className="container mx-auto space-y-5 px-4 py-8">
         <Heading1 className="text-left">Privacy Policy</Heading1>
 
-        <Paragraph>Last updated: 6.27.2025</Paragraph>
+        <Paragraph>Last updated: 6.28.2025</Paragraph>
 
         <Paragraph>
           At Cute Little Beastie (https://www.cutelittlebeastie.com), your privacy is very important
@@ -141,6 +141,22 @@ export default function PrivacyPolicy() {
           Our website uses only non-essential cookies required by Google Analytics and our Consent
           Management Platform (CMP). These cookies are placed only if you provide consent via our
           cookie banner.
+        </Paragraph>
+
+        <Paragraph>
+          Google Analytics is only loaded if the user has given proper consent, specifically when
+          the statistics flag is set to true. Our implementation listens to the consent status
+          provided by our CMP (Consent Management Platform), and only after this signal is received
+          do we dynamically load Google Analytics. This may happen either because the relevant data
+          protection laws do not apply based on the user&apos;s location, or because the user has
+          explicitly granted consent.
+        </Paragraph>
+
+        <Paragraph>
+          Additionally, the CMP itself sets a strictly necessary cookie even before any consent is
+          given. This cookie is essential for remembering whether consent has already been provided,
+          so that the banner is not shown repeatedly. It is used solely for that technical purpose
+          and does not track or identify users in any way.
         </Paragraph>
 
         <Paragraph>
