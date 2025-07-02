@@ -9,7 +9,7 @@ import { YoutubeIcon } from "lucide-react"
 /**
  * Environment
  */
-import { RUNTIME_ENV, SITE_BASE_URL } from "@/lib/constants/environment"
+import { SITE_BASE_URL } from "@/lib/constants/environment"
 /**
  * Database.
  */
@@ -21,6 +21,7 @@ import { and, eq } from "drizzle-orm"
  */
 import BeastiesImageGallery from "@/app/(routes)/beastie/[slug]/components/BeastiesImageGallery"
 import RecommendedBeasties from "@/app/(routes)/beastie/[slug]/components/RecommendedBeasties"
+import WatchOnYouTubeLink from "@/app/(routes)/beastie/[slug]/components/WatchOnYouTubeLink"
 import ShareContent from "@/lib/components/view/ShareContent"
 import Heading1 from "@/lib/components/typography/Heading1"
 import Paragraph from "@/lib/components/typography/Paragraph"
@@ -128,34 +129,23 @@ export default async function Beastie({ params }: BeastiePageProps) {
   }))
 
   const primaryImage = beastie.find((beastie) => beastie.primaryImage === 1)
-
   const primaryImageMetadata = await getImageMetadata(primaryImage!.imageUrl)
 
   return (
     <main className="from-theme-gradient-blue-lighter via-theme-gradient-blue-darker to-theme-gradient-blue-lighter bg-gradient-to-r">
       <div className="flex w-full flex-col gap-5 p-5 lg:flex-row">
-        <div className="w-full lg:w-2/3">
-          {/* Just in order not to spam the Youtube... */}
-          {RUNTIME_ENV === "LIVE" ? (
-            <iframe
-              className="aspect-video rounded-xl"
-              width="100%"
-              src={`https://www.youtube.com/embed/${beastieData.youtubeId}`}
-              title="YouTube video player"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            ></iframe>
-          ) : (
-            <div className="aspect-video bg-black/50"></div>
-          )}
+        <div className="relative w-full lg:w-2/3">
+          <WatchOnYouTubeLink
+            beastieData={beastieData}
+            primaryImageMetadata={primaryImageMetadata}
+          />
         </div>
 
         <div className="relative flex w-full items-center justify-center lg:w-1/3">
           <div className="absolute inset-0 overflow-hidden rounded-xl">
             <Image
               className="object-cover object-center opacity-25"
-              src={primaryImage!.imageUrl}
+              src={primaryImageMetadata.imageFullUrl}
               alt="Beastie background"
               fill
               priority={true}
