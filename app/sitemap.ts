@@ -18,10 +18,7 @@ import { eq, and, desc } from "drizzle-orm"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const beasties = await db
     .select({
-      fullName: Beasties.fullName,
-      description: Beasties.description,
       slug: Beasties.slug,
-      imageUrl: BeastiesImages.imageUrl,
     })
     .from(Beasties)
     .innerJoin(
