@@ -18,10 +18,7 @@ import { eq, and, desc } from "drizzle-orm"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const beasties = await db
     .select({
-      fullName: Beasties.fullName,
-      description: Beasties.description,
       slug: Beasties.slug,
-      imageUrl: BeastiesImages.imageUrl,
     })
     .from(Beasties)
     .innerJoin(
@@ -52,14 +49,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
-      videos: [
-        {
-          title: `${beastie.fullName} | Cute little beastie`,
-          description: beastie.description,
-          thumbnail_loc: beastie.imageUrl,
-          family_friendly: "yes" as const,
-        },
-      ],
     })),
     {
       url: `${SITE_BASE_URL}/services`,
