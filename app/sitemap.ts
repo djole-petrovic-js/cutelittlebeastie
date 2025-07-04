@@ -52,14 +52,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
-      videos: [
-        {
-          title: `${beastie.fullName} | Cute little beastie`,
-          description: beastie.description,
-          thumbnail_loc: beastie.imageUrl,
-          family_friendly: "yes" as const,
-        },
-      ],
     })),
     {
       url: `${SITE_BASE_URL}/services`,
