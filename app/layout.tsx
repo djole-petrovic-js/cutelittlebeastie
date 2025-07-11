@@ -53,7 +53,7 @@ export default function RootLayout({
           })}
         </script>
 
-        <script
+        {/* <script
           data-cookieconsent="ignore"
           dangerouslySetInnerHTML={{
             __html: `
@@ -73,7 +73,7 @@ export default function RootLayout({
               gtag("set", "url_passthrough", false);
             `,
           }}
-        />
+        /> */}
         
         <script
           data-cookieconsent="ignore"
