@@ -74,6 +74,28 @@ export default function RootLayout({
             `,
           }}
         />
+        
+        <script
+          data-cookieconsent="ignore"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag("consent", "default", {
+                ad_personalization: "granted",
+                ad_storage: "granted",
+                ad_user_data: "granted",
+                analytics_storage: "granted",
+                functionality_storage: "granted",
+                personalization_storage: "granted",
+                security_storage: "granted",
+                wait_for_update: 500,
+              });
+              gtag("set", "ads_data_redaction", true);
+              gtag("set", "url_passthrough", false);
+            `,
+          }}
+        />
       </head>
 
       <body className={`${roboto.variable} text-theme-text-primary antialiased`}>
