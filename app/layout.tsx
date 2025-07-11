@@ -53,7 +53,7 @@ export default function RootLayout({
           })}
         </script>
 
-        <script
+        {/* <script
           data-cookieconsent="ignore"
           dangerouslySetInnerHTML={{
             __html: `
@@ -66,6 +66,28 @@ export default function RootLayout({
                 analytics_storage: "denied",
                 functionality_storage: "denied",
                 personalization_storage: "denied",
+                security_storage: "granted",
+                wait_for_update: 500,
+              });
+              gtag("set", "ads_data_redaction", true);
+              gtag("set", "url_passthrough", false);
+            `,
+          }}
+        /> */}
+        
+        <script
+          data-cookieconsent="ignore"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag("consent", "default", {
+                ad_personalization: "granted",
+                ad_storage: "granted",
+                ad_user_data: "granted",
+                analytics_storage: "granted",
+                functionality_storage: "granted",
+                personalization_storage: "granted",
                 security_storage: "granted",
                 wait_for_update: 500,
               });
