@@ -29,7 +29,7 @@
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^0.522.0",
     "mysql2": "^3.14.1",
-    "next": "15.3.4",
+    "next": "15.3.6",
     "plaiceholder": "^3.0.0",
     "probe-image-size": "^7.2.3",
     "react": "^19.0.0",
